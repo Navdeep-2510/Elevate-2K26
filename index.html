@@ -492,12 +492,34 @@
       </div>
 
       <div class="timeline-axis-container relative">
-        <div class="timeline-axis-line"></div>
-        <div class="timeline-axis-fill" id="timeline-axis-fill"></div>
+        <!-- Twisted Braided Wire/Thread SVG Trunk -->
+        <svg class="timeline-braided-trunk-svg" id="timeline-braided-trunk-svg"
+             viewBox="0 0 1000 1000" preserveAspectRatio="none"
+             xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="threadEmeraldGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#00FF87" stop-opacity="0.95"/>
+              <stop offset="50%" stop-color="#0B6638" stop-opacity="0.85"/>
+              <stop offset="100%" stop-color="#D4AF63" stop-opacity="0.9"/>
+            </linearGradient>
+          </defs>
+
+          <!-- 4 Dead Woven Strands (Dark Dry Wood / Metal Wires) -->
+          <line class="strand-dead-core" x1="50" y1="0" x2="50" y2="1000" />
+          <path class="strand-dead strand-1" d="M 50 0 Q 20 125, 50 250 T 50 500 T 50 750 T 50 1000" />
+          <path class="strand-dead strand-2" d="M 50 0 Q 80 125, 50 250 T 50 500 T 50 750 T 50 1000" />
+          <path class="strand-dead strand-3" d="M 50 0 Q 30 125, 50 250 T 50 500 T 50 750 T 50 1000" />
+
+          <!-- 4 Living Emerald/Gold Woven Strands (Flowing Energy) -->
+          <line class="strand-life-core" id="strand-core-life" x1="50" y1="0" x2="50" y2="1000" />
+          <path class="strand-life strand-life-1" id="strand-life-1" d="M 50 0 Q 20 125, 50 250 T 50 500 T 50 750 T 50 1000" />
+          <path class="strand-life strand-life-2" id="strand-life-2" d="M 50 0 Q 80 125, 50 250 T 50 500 T 50 750 T 50 1000" />
+          <path class="strand-life strand-life-3" id="strand-life-3" d="M 50 0 Q 30 125, 50 250 T 50 500 T 50 750 T 50 1000" />
+        </svg>
 
         <!-- Stage 1 -->
         <div class="timeline-event-block left stage-active" data-stage="1">
-          <div class="timeline-stage-diamond"></div>
+          <div class="timeline-stage-node"><div class="stage-node-core"></div><div class="stage-node-pulse"></div></div>
           <div class="timeline-event-card">
             <span class="font-body text-xs sm:text-sm text-[#00FF87] font-bold tracking-[0.25em] block uppercase">Stage 01</span>
             <h4 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-100 mt-1">REGISTRATIONS OPEN</h4>
@@ -508,40 +530,40 @@
 
         <!-- Stage 2 -->
         <div class="timeline-event-block right" data-stage="2">
-          <div class="timeline-stage-diamond"></div>
+          <div class="timeline-stage-node"><div class="stage-node-core"></div><div class="stage-node-pulse"></div></div>
           <div class="timeline-event-card">
             <span class="font-body text-xs sm:text-sm text-[#D4AF63] font-bold tracking-[0.25em] block uppercase">Stage 02 &mdash; Hour 00:00</span>
             <h4 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-100 mt-1">GRAND KICKOFF</h4>
             <p class="font-body text-slate-300 text-xs sm:text-sm mt-2 max-w-sm">Keynote address by AI industry leaders
-              & problem statement release.</p>
+              &amp; problem statement release.</p>
           </div>
         </div>
 
         <!-- Stage 3 -->
         <div class="timeline-event-block left" data-stage="3">
-          <div class="timeline-stage-diamond"></div>
+          <div class="timeline-stage-node"><div class="stage-node-core"></div><div class="stage-node-pulse"></div></div>
           <div class="timeline-event-card">
             <span class="font-body text-xs sm:text-sm text-[#00FF87] font-bold tracking-[0.25em] block uppercase">Stage 03 &mdash; Hour 06:00</span>
             <h4 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-100 mt-1">MENTORSHIP REVIEW 1</h4>
             <p class="font-body text-slate-300 text-xs sm:text-sm mt-2 max-w-sm ml-auto">Expert judges evaluate core
-              architecture & AI strategy.</p>
+              architecture &amp; AI strategy.</p>
           </div>
         </div>
 
         <!-- Stage 4 -->
         <div class="timeline-event-block right" data-stage="4">
-          <div class="timeline-stage-diamond"></div>
+          <div class="timeline-stage-node"><div class="stage-node-core"></div><div class="stage-node-pulse"></div></div>
           <div class="timeline-event-card">
             <span class="font-body text-xs sm:text-sm text-[#D4AF63] font-bold tracking-[0.25em] block uppercase">Stage 04 &mdash; Hour 12:00</span>
             <h4 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-100 mt-1">MIDNIGHT SPRINT</h4>
-            <p class="font-body text-slate-300 text-xs sm:text-sm mt-2 max-w-sm">Late night snacks, energy drinks &
+            <p class="font-body text-slate-300 text-xs sm:text-sm mt-2 max-w-sm">Late night snacks, energy drinks &amp;
               gaming mini-challenges!</p>
           </div>
         </div>
 
         <!-- Stage 5 -->
         <div class="timeline-event-block left" data-stage="5">
-          <div class="timeline-stage-diamond"></div>
+          <div class="timeline-stage-node"><div class="stage-node-core"></div><div class="stage-node-pulse"></div></div>
           <div class="timeline-event-card">
             <span class="font-body text-xs sm:text-sm text-[#00FF87] font-bold tracking-[0.25em] block uppercase">Stage 05 &mdash; Hour 20:00</span>
             <h4 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-100 mt-1">CODE FREEZE</h4>
@@ -552,12 +574,12 @@
 
         <!-- Stage 6 -->
         <div class="timeline-event-block right" data-stage="6">
-          <div class="timeline-stage-diamond"></div>
+          <div class="timeline-stage-node"><div class="stage-node-core"></div><div class="stage-node-pulse"></div></div>
           <div class="timeline-event-card">
             <span class="font-body text-xs sm:text-sm text-[#D4AF63] font-bold tracking-[0.25em] block uppercase">Stage 06 &mdash; Hour 24:00</span>
             <h4 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-100 mt-1">GRAND FINALE</h4>
-            <p class="font-body text-slate-300 text-xs sm:text-sm mt-2 max-w-sm">Top team pitching, ₹50,000 prize
-              distribution & trophies!</p>
+            <p class="font-body text-slate-300 text-xs sm:text-sm mt-2 max-w-sm">Top team pitching, &#8377;50,000 prize
+              distribution &amp; trophies!</p>
           </div>
         </div>
 

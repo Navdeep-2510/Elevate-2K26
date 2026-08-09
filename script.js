@@ -192,7 +192,7 @@ function initSplashCursor() {
     deltaY: 0,
     down: false,
     moved: false,
-    color: { r: 0.0, g: 0.8, b: 0.4 }
+    color: { r: 0.03, g: 0.38, b: 0.18 }
   }];
 
   let gl = null;
@@ -636,15 +636,15 @@ function initSplashCursor() {
     return false;
   }
 
-  // ELEVATE CUSTOM LOKI COLOR GENERATOR (Dark Emerald Green to Metallic Gold & Electric Emerald)
+  // ELEVATE CUSTOM LOKI COLOR GENERATOR (Dark Emerald Green to Metallic Gold)
   let colorIndex = 0;
   function generateLokiFluidColor() {
     colorIndex = (colorIndex + 1) % 4;
     switch (colorIndex) {
-      case 0: return { r: 0.0,  g: 0.70, b: 0.35 }; // Electric emerald
-      case 1: return { r: 0.03, g: 0.38, b: 0.18 }; // Deep dark emerald green
-      case 2: return { r: 0.55, g: 0.42, b: 0.14 }; // Metallic brownish gold
-      case 3: return { r: 0.02, g: 0.28, b: 0.14 }; // Loki forest green
+      case 0: return { r: 0.03, g: 0.38, b: 0.18 }; // Shiny dark emerald green
+      case 1: return { r: 0.02, g: 0.28, b: 0.14 }; // Loki deep forest green
+      case 2: return { r: 0.55, g: 0.42, b: 0.14 }; // Metallic gold accent
+      case 3: return { r: 0.04, g: 0.32, b: 0.16 }; // Deep shiny emerald
     }
   }
 
@@ -938,48 +938,258 @@ function initSVGBranchingMap() {
 }
 
 /* ==========================================================================
-   4. CONTINUOUS VERTICAL SACRED TIMELINE AXIS
+   4. TWISTED 24-STRAND BRAIDED TRUNK TIMELINE AXIS & SCROLL PROGRESS
    ========================================================================== */
 function initVerticalTimeline() {
   const container = document.querySelector('.timeline-axis-container');
-  const axisFill = document.getElementById('timeline-axis-fill');
   const stageNodes = document.querySelectorAll('.timeline-event-block');
+  const svg = document.getElementById('timeline-braided-trunk-svg');
 
-  if (!container || stageNodes.length === 0) return;
+  if (!container || stageNodes.length === 0 || !svg) return;
+
+  // Generate 24 interwoven helical strands (never converging to 0px pinch points)
+  const strandsData = [];
+  const NUM_STRANDS = 24;
+  const HEIGHT = 1000;
+  const STEP = 20;
+
+  // Clear SVG and re-add defs (dark shiny emerald to golden gradient)
+  svg.innerHTML = `
+    <defs>
+      <linearGradient id="threadEmeraldGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0E7A44" stop-opacity="0.95"/>
+        <stop offset="50%" stop-color="#064E2E" stop-opacity="0.85"/>
+        <stop offset="100%" stop-color="#D4AF63" stop-opacity="0.9"/>
+      </linearGradient>
+    </defs>
+  `;
+
+  const deadGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  deadGroup.setAttribute('class', 'braided-dead-group');
+  svg.appendChild(deadGroup);
+
+  const lifeGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  lifeGroup.setAttribute('class', 'braided-life-group');
+  svg.appendChild(lifeGroup);
+
+  // Palette of deep, moody dark emerald green shades + 1 prominent golden thread strand
+  const emeraldShades = ['#0A5C33', '#084E29', '#096B39', '#063B23', '#0B6033', '#0D7040'];
+
+  for (let i = 0; i < NUM_STRANDS; i++) {
+    const phase = (i / NUM_STRANDS) * Math.PI * 2;
+    const radius = 2 + (i % 5) * 1.8; // Sleek braided trunk core (3px to 10px)
+    const wavelength = 140 + (i % 4) * 30; // 140, 170, 200, 230
+
+    let pathD = '';
+    for (let y = 0; y <= HEIGHT; y += STEP) {
+      const x = 500 + radius * Math.sin((y / wavelength) * Math.PI * 2 + phase);
+      if (y === 0) {
+        pathD += `M ${x.toFixed(1)} ${y}`;
+      } else {
+        pathD += ` L ${x.toFixed(1)} ${y}`;
+      }
+    }
+
+    // Dead strand (dark dry wood / copper wire)
+    const deadPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    deadPath.setAttribute('d', pathD);
+    deadPath.setAttribute('stroke', (i % 4 === 0) ? '#3B2211' : (i % 3 === 0 ? '#2E1B0E' : '#22140A'));
+    deadPath.setAttribute('stroke-width', (1.0 + (i % 3) * 0.3).toFixed(1));
+    deadPath.setAttribute('fill', 'none');
+    deadPath.setAttribute('stroke-linecap', 'round');
+    deadGroup.appendChild(deadPath);
+
+    // Living strand (dark shiny emerald green + 1 golden thread strand)
+    const lifePath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    lifePath.setAttribute('d', pathD);
+
+    const isGoldStrand = (i === 7 || i === 18);
+    const strokeColor = isGoldStrand ? '#D4AF63' : emeraldShades[i % emeraldShades.length];
+
+    lifePath.setAttribute('stroke', strokeColor);
+    lifePath.setAttribute('stroke-width', isGoldStrand ? '2.0' : (1.2 + (i % 3) * 0.4).toFixed(1));
+    lifePath.setAttribute('fill', 'none');
+    lifePath.setAttribute('stroke-linecap', 'round');
+
+    if (isGoldStrand) {
+      lifePath.setAttribute('filter', 'drop-shadow(0 0 5px rgba(212, 175, 99, 0.9))');
+    } else {
+      lifePath.setAttribute('filter', 'drop-shadow(0 0 4px rgba(14, 122, 68, 0.65))');
+    }
+
+    // Staggered offset per strand (between -0.07 and +0.07) for natural up/down level gaps
+    const staggerOffset = Math.sin(i * 1.85) * 0.07;
+
+    const len = lifePath.getTotalLength();
+    lifePath.style.strokeDasharray = `${len}`;
+    lifePath.style.strokeDashoffset = `${len}`;
+    lifePath.style.transition = 'none'; // Controlled smoothly by requestAnimationFrame lerp loop
+
+    lifeGroup.appendChild(lifePath);
+    strandsData.push({ path: lifePath, length: len, offset: staggerOffset });
+  }
+
+  // ── GENERATE TWISTED BRAIDED SIDE-BRANCH TREE LIMBS (Stopping at Card Boundary) ──
+  const sideBranchBundles = [];
+  const NUM_SIDE_STRANDS = 16;
+
+  stageNodes.forEach((node, stageIndex) => {
+    const nodeEl = node.querySelector('.timeline-stage-node');
+    if (!nodeEl) return;
+
+    const isLeft = node.classList.contains('left');
+    const nRect = nodeEl.getBoundingClientRect();
+    const cRect = container.getBoundingClientRect();
+    const stageY = Math.max(50, Math.min(950, ((nRect.top + nRect.height / 2 - cRect.top) / cRect.height) * 1000));
+    const targetStageProgress = stageY / 1000;
+
+    const sideStrands = [];
+    // Start 220px lower down on the trunk relative to card for a dramatic, deep upward curve
+    const startY = Math.min(990, stageY + 220);
+    // Stop EXACTLY at card outer edge boundary (250 for left card, 750 for right card) - NO penetration into card!
+    const targetX = isLeft ? 250 : 750;
+    const targetY = stageY + 15;
+    const SAMPLES = 20;
+
+    for (let k = 0; k < NUM_SIDE_STRANDS; k++) {
+      const phase = (k / NUM_SIDE_STRANDS) * Math.PI * 2;
+      const helixRadius = 1.4 + (k % 4) * 0.8; // Slim braided limb bundle
+
+      let pathD = '';
+      for (let sIdx = 0; sIdx <= SAMPLES; sIdx++) {
+        const t = sIdx / SAMPLES; // 0 to 1
+        const u = 1 - t;
+
+        // Cubic Bezier base curve matching user's drawing:
+        // Leaves trunk at 500 vertically parallel (cp1x = 500, cp1y = startY - 70), arcing up and out to card edge
+        const cp1x = 500;
+        const cp1y = startY - 70;
+        const cp2x = isLeft ? 340 : 660;
+        const cp2y = stageY + 20;
+
+        const baseX = u*u*u * 500 + 3*u*u*t * cp1x + 3*u*t*t * cp2x + t*t*t * targetX;
+        const baseY = u*u*u * startY + 3*u*u*t * cp1y + 3*u*t*t * cp2y + t*t*t * stageY;
+
+        // Calculate tangent vector for perpendicular 3D helical twisting along curve
+        let dx = 3*u*u*(cp1x - 500) + 6*u*t*(cp2x - cp1x) + 3*t*t*(targetX - cp2x);
+        let dy = 3*u*u*(cp1y - startY) + 6*u*t*(cp2y - cp1y) + 3*t*t*(stageY - cp2y);
+        const len = Math.sqrt(dx*dx + dy*dy) || 1;
+        const nx = -dy / len;
+        const ny = dx / len;
+
+        // 3D Helical twist: sin(t*PI) = 0 at t=0 (trunk) AND t=1 (card edge)
+        // This means strands sprout EXACTLY from trunk center and taper to card edge with NO sudden start!
+        const theta = t * Math.PI * 6 + phase;
+        const currentRadius = helixRadius * Math.sin(t * Math.PI); // 0 at trunk, peak mid-branch, 0 at card
+        const offset = currentRadius * Math.sin(theta);
+
+        const x = baseX + nx * offset;
+        const y = baseY + ny * offset;
+
+        if (sIdx === 0) {
+          pathD += `M ${x.toFixed(1)} ${y.toFixed(1)}`;
+        } else {
+          pathD += ` L ${x.toFixed(1)} ${y.toFixed(1)}`;
+        }
+      }
+
+      // Dead side strand (dark dry wood)
+      const deadPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      deadPath.setAttribute('d', pathD);
+      deadPath.setAttribute('stroke', (k % 3 === 0) ? '#3B2211' : '#22140A');
+      deadPath.setAttribute('stroke-width', (1.0 + (k % 3) * 0.2).toFixed(2));
+      deadPath.setAttribute('fill', 'none');
+      deadPath.setAttribute('stroke-linecap', 'round');
+      deadGroup.appendChild(deadPath);
+
+      // Living side strand (thinner 0.5px - 0.8px delicate energy threads!)
+      const lifePath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      lifePath.setAttribute('d', pathD);
+      const isGold = (k === 3 || k === 10);
+      const strokeColor = isGold ? '#D4AF63' : emeraldShades[k % emeraldShades.length];
+      lifePath.setAttribute('stroke', strokeColor);
+      lifePath.setAttribute('stroke-width', isGold ? '1.5' : (1.0 + (k % 3) * 0.2).toFixed(2));
+      lifePath.setAttribute('fill', 'none');
+      lifePath.setAttribute('stroke-linecap', 'round');
+
+      if (isGold) {
+        lifePath.setAttribute('filter', 'drop-shadow(0 0 2px rgba(212, 175, 99, 0.85))');
+      } else {
+        lifePath.setAttribute('filter', 'drop-shadow(0 0 1.5px rgba(10, 92, 51, 0.75))');
+      }
+
+      const lLen = lifePath.getTotalLength();
+      lifePath.style.strokeDasharray = `${lLen}`;
+      lifePath.style.strokeDashoffset = `${lLen}`;
+      lifePath.style.transition = 'none';
+
+      lifeGroup.appendChild(lifePath);
+      sideStrands.push({ path: lifePath, length: lLen, offset: Math.sin(k * 1.8) * 0.04 });
+    }
+
+    // triggerProgress = progress when trunk energy reaches the sub-branch origin (startY)
+    // This ensures side branches only light up once the main vertical green reaches that junction point
+    sideBranchBundles.push({ strands: sideStrands, triggerProgress: startY / 1000 });
+  });
+
+  let targetProgress = 0;
+  let smoothProgress = 0;
 
   function updateTimelineScroll() {
     const containerRect = container.getBoundingClientRect();
     const winH = window.innerHeight;
     const triggerY = winH * 0.55;
 
-    let targetHeightPx = 0;
+    // Calculate target progress (0 to 1) through container
+    const relativeScroll = triggerY - containerRect.top;
+    targetProgress = Math.max(0, Math.min(1, relativeScroll / containerRect.height));
 
     stageNodes.forEach((node) => {
-      const diamond = node.querySelector('.timeline-stage-diamond');
-      if (!diamond) return;
+      const nodeEl = node.querySelector('.timeline-stage-node');
+      if (!nodeEl) return;
 
-      const dRect = diamond.getBoundingClientRect();
-      const dCenterY = dRect.top + dRect.height / 2;
+      const nRect = nodeEl.getBoundingClientRect();
+      const nCenterY = nRect.top + nRect.height / 2;
 
-      // When scroll reaches stage diamond trigger point
-      if (dCenterY <= triggerY) {
+      if (nCenterY <= triggerY) {
         node.classList.add('stage-active', 'stage-passed');
-        const relativeTop = (dRect.top + dRect.height / 2) - containerRect.top;
-        if (relativeTop > targetHeightPx) {
-          targetHeightPx = relativeTop;
-        }
       } else {
         node.classList.remove('stage-active', 'stage-passed');
       }
     });
+  }
 
-    if (axisFill) {
-      axisFill.style.height = `${targetHeightPx}px`;
+  // Smooth Lerp loop for silky fluid scroll filling
+  function renderFluidStrands() {
+    smoothProgress += (targetProgress - smoothProgress) * 0.08;
+
+    // Main 24-strand braided trunk
+    for (let i = 0; i < strandsData.length; i++) {
+      const s = strandsData[i];
+      // Strand-level progress with staggered up/down level gaps
+      const strandP = Math.max(0, Math.min(1, (smoothProgress - s.offset) / (1 - Math.abs(s.offset))));
+      s.path.style.strokeDashoffset = `${s.length * (1 - strandP)}`;
+      s.path.style.opacity = strandP > 0 ? (Math.min(1, strandP * 12)).toString() : '0';
     }
+
+    // Slim side-branch thread bundles connecting trunk to cards
+    for (let s = 0; s < sideBranchBundles.length; s++) {
+      const bundle = sideBranchBundles[s];
+      const branchProgress = Math.max(0, Math.min(1, (smoothProgress - bundle.triggerProgress + 0.06) / 0.12));
+      for (let k = 0; k < bundle.strands.length; k++) {
+        const sideStrand = bundle.strands[k];
+        const sp = Math.max(0, Math.min(1, (branchProgress - sideStrand.offset) / (1 - Math.abs(sideStrand.offset))));
+        sideStrand.path.style.strokeDashoffset = `${sideStrand.length * (1 - sp)}`;
+        sideStrand.path.style.opacity = sp > 0 ? (Math.min(1, sp * 10)).toString() : '0';
+      }
+    }
+
+    requestAnimationFrame(renderFluidStrands);
   }
 
   window.addEventListener('scroll', updateTimelineScroll, { passive: true });
   updateTimelineScroll();
+  renderFluidStrands();
 }
 
 /* ==========================================================================

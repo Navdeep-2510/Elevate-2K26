@@ -1,0 +1,937 @@
+/* 
+  ELEVATE 2K26 HACKATHON - CINEMATIC DIGITAL ARTIFACT (COMPLETE REBUILD)
+  Vel Tech High Tech Dr. RR Dr. SR Engineering College
+  Department of Artificial Intelligence & Data Science
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Syne:wght@700;800&family=Outfit:wght@700;800;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@font-face {
+  font-family: 'Ikaros';
+  src: url('./Ikaros-Regular.ttf') format('truetype'),
+    url('./Ikaros.ttf') format('truetype'),
+    url('./Ikaros-Bold.ttf') format('truetype'),
+    url('./ikaros.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Cinematic Color Palette */
+  --bg-void: #010201;
+  --bg-surface: #030704;
+  --bg-panel: rgba(4, 12, 8, 0.7);
+
+  --emerald-deep: #063B26;
+  --emerald-energy: #0B6638;
+  --emerald-bright: #00FF87;
+  --emerald-glow: rgba(0, 255, 135, 0.18);
+
+#splash-cursor {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  z-index: 15;
+}
+
+  --ancient-gold: #D4AF63;
+  --burnished-gold: #8E6B32;
+  --gold-glow: rgba(212, 175, 99, 0.2);
+
+  --silver-metallic: #D9E0DC;
+  --temporal-violet: #281A3D;
+
+  --line-subtle: rgba(11, 102, 56, 0.25);
+  --line-gold: rgba(212, 175, 99, 0.3);
+
+  --text-main: #E2E8F0;
+  --text-muted: #7F8C9D;
+
+  --font-elevate: 'Cinzel Decorative', serif;
+  /* Strictly used ONLY for ELEVATE */
+  --font-heading: 'Ikaros', 'Syne', 'Outfit', sans-serif;
+  /* Ikaros font for all section headings */
+  --font-display: var(--font-heading);
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'Inter', sans-serif;
+}
+
+/* Reset & Global Canvas Setup */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+  background-color: var(--bg-void);
+  font-family: var(--font-body);
+}
+
+body {
+  background-color: var(--bg-void);
+  color: var(--text-main);
+  overflow-x: hidden;
+  position: relative;
+  line-height: 1.6;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-void);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--emerald-energy);
+  border-radius: 2px;
+}
+
+/* Typography Rules */
+.font-elevate {
+  font-family: var(--font-elevate) !important;
+}
+
+.font-display {
+  font-family: var(--font-heading) !important;
+}
+
+.font-heading {
+  font-family: var(--font-heading) !important;
+}
+
+.font-body {
+  font-family: var(--font-body) !important;
+}
+
+.font-mono {
+  font-family: var(--font-mono) !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+.title-serif {
+  font-family: var(--font-heading) !important;
+  letter-spacing: 0.01em;
+}
+
+.giant-metric-num {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.8vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--ancient-gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Viewport-relative Display Typography - ELEVATE Branding */
+.text-giant-elevate {
+  font-family: var(--font-elevate) !important;
+  font-size: clamp(4.5rem, 13vw, 15rem);
+  line-height: 1.08;
+  /* Relaxed from 0.88 to prevent top swash clipping */
+  font-weight: 900;
+  display: inline-block;
+  padding-top: 0.18em;
+  /* Gives vertical headroom for decorative L, V, A flourishes */
+  padding-bottom: 0.1em;
+  background: linear-gradient(135deg, #FFFFFF 0%, #D4AF63 40%, #8E6B32 80%, #063B26 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 60px rgba(212, 175, 99, 0.15);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #FFF5D0 0%, #D4AF63 50%, #8E6B32 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.emerald-gradient-text {
+  background: linear-gradient(135deg, #A7F3D0 0%, #00FF87 50%, #0B6638 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.shiny-emerald-badge {
+  background: linear-gradient(135deg, #00FF87 0%, #05B362 35%, #063B26 75%, #022014 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 10px rgba(0, 255, 135, 0.5));
+}
+
+/* Subtle Cursor Dot & Aura */
+#loki-cursor-point {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background: var(--emerald-bright);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.08s ease-out, background-color 0.2s;
+  box-shadow: 0 0 10px var(--emerald-bright);
+}
+
+#loki-cursor-aura {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 255, 135, 0.12) 0%, rgba(212, 175, 99, 0.05) 50%, transparent 70%);
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  filter: blur(25px);
+  transition: transform 0.15s ease-out;
+}
+
+/* Hero Materialization Animation */
+.hero-materialize {
+  animation: heroMaterialize 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes heroMaterialize {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  60% {
+    opacity: 0.5;
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Gold shimmer sweep across the diamond face */
+@keyframes goldShimmer {
+  0% {
+    background-position: -200% center;
+  }
+
+  100% {
+    background-position: 200% center;
+  }
+}
+
+/* Emerald flowing brightness pulse along the fill line */
+@keyframes emeraldFlow {
+  0% {
+    background-position: 0% 0%;
+  }
+
+  50% {
+    background-position: 0% 100%;
+  }
+
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+/* ==========================================================================
+   TEMPORAL TIMELINE MOVING VISUAL COLUMNS (PEC MOTION ARCHITECTURE)
+   ========================================================================== */
+.temporal-grid {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+  opacity: 0.22;
+  z-index: 1;
+  pointer-events: none;
+  filter: grayscale(0.5) contrast(1.1);
+  transform: translateZ(0);
+  will-change: opacity, transform;
+  transition: transform 0.2s ease-out;
+}
+
+.temporal-col {
+  position: relative;
+  width: 20%;
+  height: 100%;
+  overflow: hidden;
+  mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  contain: layout style;
+}
+
+.temporal-col::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(1, 2, 1, 0.4), rgba(1, 2, 1, 0.7));
+  z-index: 2;
+}
+
+.temporal-col.edge-fade-l::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(90deg, #010201 0%, transparent 45%);
+}
+
+.temporal-col.edge-fade-r::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(90deg, transparent 55%, #010201 100%);
+}
+
+.temporal-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Seamless Looping Animations at Different Durations */
+.scroll-down-48 {
+  animation: scrollDown 48s linear infinite;
+}
+
+.scroll-up-36 {
+  animation: scrollUp 36s linear infinite;
+}
+
+.scroll-down-56 {
+  animation: scrollDown 56s linear infinite;
+}
+
+.scroll-up-42 {
+  animation: scrollUp 42s linear infinite;
+}
+
+.scroll-down-64 {
+  animation: scrollDown 64s linear infinite;
+}
+
+@keyframes scrollDown {
+  0% {
+    transform: translate3d(0, -50%, 0);
+  }
+
+  100% {
+    transform: translate3d(0, 0%, 0);
+  }
+}
+
+@keyframes scrollUp {
+  0% {
+    transform: translate3d(0, 0%, 0);
+  }
+
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+/* ELEVATE-Specific Temporal Texture Tiles */
+.temporal-tile {
+  width: 100%;
+  height: 260px;
+  background-size: cover;
+  background-position: center;
+  border-bottom: 1px solid rgba(11, 102, 56, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.tile-1 {
+  background-image: radial-gradient(circle at center, rgba(0, 255, 135, 0.18) 0%, rgba(6, 59, 38, 0.4) 70%, transparent 100%), url('./assets/loki_hero_bg.png');
+}
+
+.tile-2 {
+  background-image: radial-gradient(circle at center, rgba(212, 175, 99, 0.18) 0%, rgba(40, 26, 61, 0.45) 70%, transparent 100%), url('./assets/loki_tree.png');
+}
+
+.tile-3 {
+  background-image: linear-gradient(135deg, rgba(6, 59, 38, 0.45) 0%, rgba(1, 2, 1, 0.85) 100%), url('./assets/loki_hero_bg.png');
+}
+
+.tile-4 {
+  background-image: radial-gradient(ellipse at center, rgba(0, 255, 135, 0.15) 0%, rgba(11, 102, 56, 0.45) 80%, transparent 100%), url('./assets/loki_tree.png');
+}
+
+.tile-5 {
+  background-image: linear-gradient(45deg, rgba(212, 175, 99, 0.12) 0%, rgba(1, 2, 1, 0.9) 100%), url('./assets/loki_hero_bg.png');
+}
+
+/* Layer Overlays */
+.temporal-energy-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 40%, rgba(0, 255, 135, 0.09) 0%, rgba(212, 175, 99, 0.04) 40%, transparent 75%);
+}
+
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 35%, rgba(1, 2, 1, 0.88) 100%);
+}
+
+.hero-blur-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: rgba(1, 2, 1, 0.15);
+}
+
+@media (max-width: 768px) {
+  .temporal-col {
+    width: 33.33%;
+  }
+
+  .temporal-tile {
+    height: 180px;
+  }
+
+  .scroll-down-48 {
+    animation-duration: 36s;
+  }
+
+  .scroll-up-36 {
+    animation-duration: 28s;
+  }
+
+  .scroll-down-56 {
+    animation-duration: 42s;
+  }
+
+  .hero-vignette {
+    background: radial-gradient(ellipse at center, transparent 20%, rgba(1, 2, 1, 0.95) 100%);
+  }
+}
+
+/* Substantial Navbar with Glass Transition */
+.navbar-cinematic {
+  background: rgba(1, 2, 1, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(11, 102, 56, 0.3);
+  transition: all 0.3s ease;
+}
+
+.navbar-cinematic.scrolled {
+  background: rgba(1, 2, 1, 0.96);
+  border-bottom-color: rgba(0, 255, 135, 0.3);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+}
+
+.nav-link-item {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-main);
+  transition: all 0.25s ease;
+}
+
+.nav-link-item:hover {
+  color: var(--emerald-bright);
+  text-shadow: 0 0 8px rgba(0, 255, 135, 0.4);
+}
+
+/* Integrated Single Temporal Readout (Countdown) */
+.single-temporal-readout {
+  font-family: var(--font-body);
+  font-size: clamp(1.2rem, 3vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  background: linear-gradient(135deg, #0B6638 0%, #0E7A44 35%, #D4AF37 75%, #8E6B32 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  border: 1.5px solid #0E7A44;
+  padding: 0.8rem 1.8rem;
+  border-radius: 500px;
+  display: inline-block;
+  filter: drop-shadow(0 0 8px rgba(11, 102, 56, 0.4));
+  box-shadow: 0 0 15px rgba(11, 102, 56, 0.2);
+}
+
+/* Single Temporal Action Link */
+.btn-temporal-action {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #010201;
+  background: linear-gradient(135deg, #D4AF63 0%, #8E6B32 100%);
+  padding: 1rem 2.2rem;
+  border-radius: 2px;
+  border: 1px solid #D4AF63;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 25px rgba(212, 175, 99, 0.2);
+}
+
+.btn-temporal-action:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #FFF5D0 0%, #D4AF63 100%);
+  box-shadow: 0 0 40px rgba(212, 175, 99, 0.4);
+}
+
+/* Section 2: Metric Typography Items */
+.giant-metric-num {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5.2vw, 5.2rem);
+  font-weight: 900;
+  line-height: 1;
+  white-space: nowrap;
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--ancient-gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Section 3: Branching Timeline Map SVG & Nodes */
+.domain-svg-tree {
+  width: 100%;
+  height: auto;
+  min-height: 480px;
+}
+
+.domain-tree-node {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.domain-tree-node circle {
+  transition: all 0.3s ease;
+}
+
+.domain-tree-node:hover circle,
+.domain-tree-node.active-node circle {
+  fill: var(--emerald-bright) !important;
+  stroke: var(--ancient-gold) !important;
+  filter: drop-shadow(0 0 10px var(--emerald-bright));
+}
+
+.domain-tree-path {
+  stroke: var(--line-subtle);
+  stroke-width: 2;
+  transition: stroke 0.4s ease, stroke-width 0.4s ease;
+}
+
+.domain-tree-path.active-path {
+  stroke: var(--emerald-bright) !important;
+  stroke-width: 3.5 !important;
+  filter: drop-shadow(0 0 8px var(--emerald-bright));
+}
+
+/* PEC-Style Sticky Stacking Domain Cards */
+.pec-stack-card {
+  background: rgba(3, 7, 4, 0.95);
+  border: 1px solid rgba(11, 102, 56, 0.45);
+  border-radius: 20px;
+  padding: 2.5rem 3rem;
+  box-shadow: 0 -15px 35px rgba(0, 0, 0, 0.9), 0 25px 60px rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pec-stack-card:hover {
+  border-color: var(--emerald-bright);
+  box-shadow: 0 -15px 35px rgba(0, 255, 135, 0.12), 0 25px 60px rgba(0, 0, 0, 0.95);
+}
+
+@media (max-width: 640px) {
+  .pec-stack-card {
+    padding: 1.8rem 1.5rem;
+  }
+}
+
+/* Section 4: Continuous Vertical Sacred Timeline Axis & Slow Fluid Step System */
+.timeline-axis-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(212, 175, 99, 0.25);
+  transform: translateX(-50%);
+  z-index: 5;
+}
+
+.timeline-axis-fill {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 0%;
+  width: 3.5px;
+  background: linear-gradient(180deg,
+      #063B26 0%,
+      #0B5C35 15%,
+      #0E7A44 32%,
+      #1AAF60 50%,
+      #0E7A44 68%,
+      #0B5C35 85%,
+      #063B26 100%);
+  background-size: 100% 400%;
+  transform: translateX(-50%);
+  z-index: 10;
+  transition: height 1.4s cubic-bezier(0.25, 1, 0.35, 1);
+  box-shadow:
+    0 0 5px rgba(26, 175, 96, 0.5),
+    0 0 12px rgba(11, 92, 53, 0.35),
+    inset 0 0 2px rgba(100, 255, 160, 0.25);
+  animation: emeraldFlow 4s ease-in-out infinite;
+}
+
+@media (max-width: 768px) {
+
+  .timeline-axis-line,
+  .timeline-axis-fill {
+    left: 24px;
+  }
+}
+
+.timeline-event-block {
+  position: relative;
+  margin-bottom: 4rem;
+  width: 50%;
+  box-sizing: border-box;
+  opacity: 1;
+  /* OPAQUE STACKING CONTEXT so child diamond remains 100% opaque */
+  z-index: 20;
+}
+
+.timeline-event-block.left {
+  left: 0;
+  padding-right: 3.5rem;
+  padding-left: 1rem;
+  text-align: right;
+}
+
+.timeline-event-block.right {
+  left: 50%;
+  padding-left: 3.5rem;
+  padding-right: 1rem;
+  text-align: left;
+}
+
+/* Stage Marker Diamonds — single thin gold ring, no outer outline */
+.timeline-stage-diamond {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  background-color: #0A0C09 !important;
+  /* Metallic dark gold gradient border — simulates polished gold jewelry */
+  border: 3.5px solid transparent !important;
+  border-image: linear-gradient(135deg,
+      #FFF0A0 0%,
+      #C8960C 20%,
+      #7A5010 40%,
+      #D4A820 60%,
+      #6B4400 80%,
+      #E8C840 100%) 1 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 235, 150, 0.3),
+    inset 0 -1px 0 rgba(80, 50, 0, 0.5),
+    0 2px 10px rgba(140, 100, 0, 0.35);
+  z-index: 30 !important;
+  box-sizing: border-box;
+  transition: box-shadow 0.6s ease, border-color 0.6s ease;
+  overflow: hidden;
+}
+
+/* Emerald liquid fill — pours into the diamond from the top as the line arrives */
+.timeline-stage-diamond::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+      #1AAF60 0%,
+      #0D7A44 40%,
+      #063B26 100%);
+  transform: scaleY(0);
+  transform-origin: top center;
+  transition: transform 0.9s cubic-bezier(0.25, 1, 0.35, 1);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Shimmer sheen overlay on the diamond face — sits above the liquid fill */
+.timeline-stage-diamond::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(105deg,
+      transparent 30%,
+      rgba(255, 240, 160, 0.18) 48%,
+      rgba(255, 250, 200, 0.35) 52%,
+      transparent 70%);
+  background-size: 200% 100%;
+  animation: goldShimmer 3.5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.timeline-event-block.left .timeline-stage-diamond {
+  right: 0 !important;
+  left: auto !important;
+  top: 2.2rem;
+  transform: translate(50%, -50%) rotate(45deg);
+}
+
+.timeline-event-block.right .timeline-stage-diamond {
+  left: 0 !important;
+  right: auto !important;
+  top: 2.2rem;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+@media (max-width: 768px) {
+
+  .timeline-event-block.left .timeline-stage-diamond,
+  .timeline-event-block.right .timeline-stage-diamond {
+    left: 24px !important;
+    right: auto !important;
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+}
+
+/* Active/Passed: trigger the liquid fill + intensify gold rim */
+.timeline-event-block.stage-active .timeline-stage-diamond::before,
+.timeline-event-block.stage-passed .timeline-stage-diamond::before {
+  transform: scaleY(1);
+}
+
+.timeline-event-block.stage-active .timeline-stage-diamond,
+.timeline-event-block.stage-passed .timeline-stage-diamond {
+  border-image: linear-gradient(135deg,
+      #FFFACC 0%,
+      #E8C840 20%,
+      #9B7220 40%,
+      #FFE17B 60%,
+      #8B5E00 80%,
+      #FFD700 100%) 1 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 235, 150, 0.6),
+    inset 0 -1px 0 rgba(100, 70, 0, 0.5),
+    0 0 12px rgba(212, 160, 23, 0.45),
+    0 2px 10px rgba(180, 130, 0, 0.35) !important;
+}
+
+.timeline-event-card {
+  background: rgba(3, 7, 4, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 99, 0.25);
+  border-radius: 8px;
+  padding: 1.5rem 1.8rem;
+  opacity: 0.45;
+  filter: grayscale(0.6);
+  transform: scale(0.98);
+  transition: opacity 0.5s ease, filter 0.5s ease, transform 0.5s ease;
+  box-shadow: none;
+}
+
+.stage-active .timeline-event-card,
+.stage-passed .timeline-event-card {
+  opacity: 1 !important;
+  filter: grayscale(0) !important;
+  transform: scale(1) !important;
+  border-color: #0B6638;
+  background: rgba(6, 59, 38, 0.5);
+  box-shadow: none;
+}
+
+.timeline-event-block.left {
+  left: 0;
+  text-align: right;
+}
+
+.timeline-event-block.right {
+  left: 50%;
+  text-align: left;
+}
+
+@media (max-width: 768px) {
+
+  .timeline-event-block.left,
+  .timeline-event-block.right {
+    width: 100%;
+    left: 0;
+    padding-left: 4.5rem;
+    padding-right: 1rem;
+    text-align: left;
+  }
+}
+
+/* Section 5: Asymmetric Prize Monoliths */
+.prize-asymmetric-champion {
+  border-left: 3px solid var(--ancient-gold);
+  padding-left: 2rem;
+  margin-bottom: 3rem;
+}
+
+.prize-asymmetric-runner {
+  border-left: 2px solid var(--silver-metallic);
+  padding-left: 1.5rem;
+}
+
+.prize-asymmetric-bronze {
+  border-left: 2px solid var(--burnished-gold);
+  padding-left: 1.5rem;
+}
+
+/* Section 7: Numerated Minimal FAQ List */
+.faq-minimal-row {
+  border-bottom: 1px solid var(--line-subtle);
+  padding: 2rem 0;
+}
+
+.faq-minimal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.faq-minimal-header:hover {
+  color: var(--emerald-bright);
+}
+
+.faq-minimal-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0, 1, 0, 1), padding 0.3s ease;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.faq-minimal-row.active .faq-minimal-body {
+  max-height: 350px;
+  padding-top: 1.2rem;
+}
+
+.faq-minimal-row.active .faq-minimal-header {
+  color: var(--emerald-bright);
+}
+
+/* Registration Portal Section */
+.portal-convergence-wrap {
+  position: relative;
+  background: radial-gradient(circle at center, rgba(11, 102, 56, 0.25) 0%, rgba(40, 26, 61, 0.15) 50%, var(--bg-void) 85%);
+  padding: 8rem 2rem;
+}
+
+/* Modal Styling */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(1, 2, 1, 0.92);
+  backdrop-filter: blur(16px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  padding: 1rem;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-content {
+  background: #030704;
+  border: 1px solid var(--ancient-gold);
+  box-shadow: 0 0 50px rgba(212, 175, 99, 0.25);
+  border-radius: 4px;
+  max-width: 580px;
+  width: 100%;
+  padding: 2.5rem;
+  position: relative;
+  transform: scale(0.92);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-overlay.active .modal-content {
+  transform: scale(1);
+}
+
+.modal-close {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  color: #fff;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-close:hover {
+  background: var(--ancient-gold);
+  color: #010201;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
